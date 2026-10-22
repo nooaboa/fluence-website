@@ -120,6 +120,15 @@
       line-height: 1.4;
     }
 
+    .case-study-result {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+    }
+
+    .case-study-result p { font-size: 0.92rem; }
+
     .case-study-image {
       min-height: 280px;
       background: var(--bg-3);
@@ -544,6 +553,52 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
               </span>
             </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 4 -->
+      <article class="case-study-card fade-up delay-3">
+        <div class="case-study-header">
+          <span class="story-tag">E-commerce Brand Group: Multi-Agent Content System</span>
+          <h2>One pipeline for every piece of marketing content.</h2>
+        </div>
+        <div class="case-study-body">
+          <div class="case-study-section">
+            <h4>The Challenge</h4>
+            <p>Every marketing asset (UGC scripts, newsletters, landing page copy, creative briefs) was produced by hand, with brand knowledge scattered across files and people.</p>
+          </div>
+          <div class="case-study-section">
+            <h4>What We Built</h4>
+            <p>A multi-agent system in n8n: a coordinator routes each request to specialised agents (organic posts, paid ad scripts, email, creative briefings) and a validator agent checks the output. Brand knowledge lives in a Pinecone RAG layer, and ClickUp is where the team requests and reviews everything. Followed by an AI backbone: ChatGPT Business connected to the same data through a custom MCP server.</p>
+          </div>
+        </div>
+        <div class="case-study-outcomes">
+          <div class="case-study-kpis">
+            <div class="case-kpi">
+              <div class="case-kpi-value"><em>One</em> pipeline</div>
+              <div class="case-kpi-label">For all marketing content</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-value"><em>Built in</em></div>
+              <div class="case-kpi-label">Brand knowledge in every output</div>
+            </div>
+            <div class="case-kpi">
+              <div class="case-kpi-value"><em>Ongoing</em></div>
+              <div class="case-kpi-label">AI support retainer</div>
+            </div>
+          </div>
+          <div class="case-study-result case-study-section">
+            <h4>The Result</h4>
+            <p>All marketing content now runs through one pipeline in the team's existing tool, with brand context built in. Ongoing AI support retainer.</p>
+            <div class="case-chips">
+              <span class="case-chip">n8n</span>
+              <span class="case-chip">Claude</span>
+              <span class="case-chip">Pinecone</span>
+              <span class="case-chip">Supabase</span>
+              <span class="case-chip">ClickUp</span>
+              <span class="case-chip">MCP</span>
+            </div>
           </div>
         </div>
       </article>

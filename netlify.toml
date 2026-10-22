@@ -14,13 +14,25 @@
   status = 200
 
 [[redirects]]
+  from = "/welcome"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/welcome.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/landing"
-  to = "/welcome"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/landing.html"
-  to = "/welcome"
+  to = "/"
   status = 301
 
 [[redirects]]

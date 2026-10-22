@@ -786,6 +786,8 @@ em { font-style: normal; }
   box-shadow: 0 2px 16px rgba(20,20,18,0.05);
 }
 
+.case-feature + .case-feature { margin-top: 24px; }
+
 .case-feature-main { padding: 46px 44px; }
 
 .case-tag {
