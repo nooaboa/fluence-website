@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { faq } from '../data/faq';
+import { site } from '../data/site';
+
+function renderAnswer(answer: string) {
+  return answer
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replaceAll(site.bookingUrl, `<a href="${site.bookingUrl}">${site.bookingUrl}</a>`)
+    .replaceAll(site.email, `<a href="mailto:${site.email}">${site.email}</a>`);
+}
+
+const jsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/faq#faq`,
+  url: `${site.url}/faq`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ · Fluence"
+  description="Where Fluence is based, who Nooa works with, and what the core project costs. It starts at €8,000."
+  jsonLd={jsonLd}
+>
+  <style>
+    .page-header {
+      padding-top: calc(var(--nav-h) + 72px);
+      padding-bottom: 20px;
+    }
+    .page-header h1 { margin-bottom: 16px; }
+    .page-header p { max-width: 560px; font-size: 1.05rem; }
+    .faq-list { max-width: 720px; }
+    .faq-item { padding: 26px 0; border-top: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+    .faq-item h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    .faq-item p { font-size: 0.98rem; margin: 0; }
+    .faq-item a { color: var(--green); }
+    .faq-item a:hover { text-decoration: underline; }
+  </style>
+
+  <section class="page-header section-sm">
+    <div class="container">
+      <div class="eyebrow">FAQ</div>
+      <h1>Straight answers.</h1>
+      <p>Facts I will stand behind. Where a number is missing, it is missing on purpose.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="faq-list">
+        {faq.map((item) => (
+          <article class="faq-item">
+            <h2>{item.question}</h2>
+            <p set:html={renderAnswer(item.answer)} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

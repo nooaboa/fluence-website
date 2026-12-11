@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO: update per post ───────────────────────────────── -->
+  <title>Post Title Here · Fluence</title>
+  <meta name="description" content="A one-sentence description of this post. Keep it under 155 characters for Google." />
+
+  <!-- Open Graph (LinkedIn/Twitter card preview) -->
+  <meta property="og:title" content="Post Title Here" />
+  <meta property="og:description" content="A one-sentence description of this post." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fluence.studio/blog-post-slug.html" />
+  <meta property="og:image" content="https://fluence.studio/images/blog/post-og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://db.onlinewebfonts.com/c/1a991b240e707c46ca904d731893f108?family=Neue+Montreal+Bold" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* ── Blog post–specific styles ──────────────────────────── */
+
+    /* Reading progress refinement for articles */
+    #progress-bar { background: var(--green); }
+
+    /* ── Post header ─────────────────────────────────────────── */
+    .post-header {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: calc(var(--nav-h) + 72px);
+      padding-bottom: 52px;
+    }
+
+    .post-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+    }
+
+    .post-read-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+
+    .post-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text);
+      margin-top: 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .post-deck {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-2);
+      font-weight: 300;
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+
+    .post-byline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .post-author-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--green-mid);
+    }
+
+    .author-name {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+    }
+
+    .post-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+    }
+
+    /* ── Hero image ──────────────────────────────────────────── */
+    .post-hero {
+      max-width: 1040px;
+      margin: 0 auto 56px;
+      padding: 0 32px;
+    }
+
+    .post-hero img {
+      width: 100%;
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+    }
+
+    .post-hero figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    /* ── Article body ────────────────────────────────────────── */
+    .post-body {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+
+    /* All inline text in the article */
+    .post-body p {
+      font-size: 1.0625rem;
+      line-height: 1.82;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.4em;
+    }
+
+    /* First paragraph: slightly larger */
+    .post-body > p:first-of-type {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .post-body h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      letter-spacing: -0.025em;
+      margin-top: 3em;
+      margin-bottom: 0.8em;
+    }
+
+    .post-body h3 {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      letter-spacing: -0.02em;
+      margin-top: 2.4em;
+      margin-bottom: 0.6em;
+    }
+
+    /* Pull quote / blockquote */
+    .post-body blockquote {
+      margin: 2.5em 0;
+      padding: 1.25em 1.75em;
+      border-left: 3px solid var(--green);
+      background: var(--green-dim);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+
+    .post-body blockquote p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--green);
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+
+    /* Inline code */
+    .post-body code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      padding: 0.15em 0.5em;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Code block */
+    .post-body pre {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.5em;
+      overflow-x: auto;
+      margin: 1.75em 0;
+    }
+
+    .post-body pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* Lists */
+    .post-body ul,
+    .post-body ol {
+      padding-left: 1.5em;
+      margin: 0.5em 0 1.4em;
+    }
+
+    .post-body li {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 0.45em;
+      list-style: revert;
+    }
+
+    .post-body ul li::marker { color: var(--green); }
+    .post-body ol li::marker { color: var(--green); font-family: var(--font-mono); font-size: 0.85em; }
+
+    /* Images inside post */
+    .post-body figure {
+      margin: 2.5em 0;
+    }
+
+    .post-body figure img {
+      width: 100%;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+    }
+
+    .post-body figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      text-align: center;
+      margin-top: 0.7rem;
+    }
+
+    /* Divider */
+    .post-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5em 0;
+    }
+
+    /* Callout / tip box */
+    .post-callout {
+      margin: 2em 0;
+      padding: 1.25em 1.5em;
+      background: var(--warm-soft);
+      border-radius: var(--r);
+      border: 1px solid rgba(194, 98, 44, 0.15);
+    }
+
+    .post-callout .callout-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .post-callout .callout-label::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .post-callout p {
+      font-size: 0.9375rem;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    /* ── Tags ────────────────────────────────────────────────── */
+    .post-tags {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 100px;
+      transition: color 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
+    }
+
+    .tag:hover {
+      color: var(--green);
+      border-color: var(--green-mid);
+    }
+
+    /* ── Author card ─────────────────────────────────────────── */
+    .post-author-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 0 56px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .author-card-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--green-mid);
+    }
+
+    .author-card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 0.35rem;
+    }
+
+    .author-card-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .author-card-bio {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* ── Post CTA ────────────────────────────────────────────── */
+    .post-cta-block {
+      background: var(--green);
+      border-radius: var(--r-xl);
+      padding: 52px 56px;
+      max-width: 780px;
+      margin: 0 auto 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .post-cta-block h3 {
+      color: #fff;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-cta-block p {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.9375rem;
+      margin-bottom: 0;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--green);
+      box-shadow: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-white:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 767px) {
+      .post-header { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 36px; }
+      .post-hero { padding: 0 20px; margin-bottom: 36px; }
+      .post-hero img { aspect-ratio: 16 / 9; border-radius: var(--r-lg); }
+      .post-byline { flex-wrap: wrap; }
+      .post-cta-block { flex-direction: column; padding: 36px 28px; gap: 24px; text-align: left; }
+      .post-tags, .post-author-card { padding-left: 20px; padding-right: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .post-body { padding: 0 4px 60px; }
+      .post-header { padding-left: 0; padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ── Navigation ────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Fluence<span>.</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="success-stories.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-primary">Book a call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">×</button>
+  <a href="index.html">Home</a>
+  <a href="index.html#services">Services</a>
+  <a href="success-stories.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Book a call</a>
+</div>
+
+
+<!-- ── Article ────────────────────────────────────────────── -->
+<main>
+<article>
+
+  <!-- Post header -->
+  <header class="post-header container">
+
+    <div class="post-meta-top">
+      <!-- Category eyebrow: change the label, use .orange for a different accent -->
+      <span class="eyebrow">Automation</span>
+      <span class="post-read-time">5 min read</span>
+    </div>
+
+    <!-- Post title -->
+    <h1 class="post-title">
+      How we cut a client's manual reporting time from 6 hours to 12 minutes
+    </h1>
+
+    <!-- One-line deck -->
+    <p class="post-deck">
+      A walkthrough of the n8n workflow we built for a 40-person logistics team: what we automated, what surprised us, and what you can steal.
+    </p>
+
+    <!-- Byline row -->
+    <div class="post-byline">
+      <div class="post-author-meta">
+        <div class="author-avatar">NA</div>
+        <div>
+          <span class="author-name">Nooa Adams</span>
+          <span class="post-date">June 10, 2026</span>
+        </div>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm">Share
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M12 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm0 0v1.5A7.5 7.5 0 0 1 4.5 13v-1.5m7.5-7.5L9 6.5M4.5 11.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0 0L9 9"/></svg>
+      </a>
+    </div>
+  </header>
+
+
+  <!-- Hero image (remove entire <figure> if you don't have one) -->
+  <figure class="post-hero">
+    <!-- Replace src with your actual image. Recommended size: 1600×700px -->
+    <img
+      src="images/blog/post-hero-placeholder.jpg"
+      alt="Screenshot of the n8n workflow canvas showing the reporting automation"
+    />
+    <figcaption>The finished workflow: 23 nodes, zero manual steps.</figcaption>
+  </figure>
+
+
+  <!-- Article body — write your post between these divs -->
+  <div class="post-body container">
+
+    <!--
+      WRITING GUIDE (remove before publishing):
+      ─────────────────────────────────────────
+      Lead paragraph: hook, no em-dashes, founder-to-founder tone.
+      h2 = major sections. h3 = sub-points inside a section.
+      blockquote = pull quotes or key takeaways.
+      .post-callout = tips, caveats, "pro tip" boxes (orange accent).
+      code / pre = workflow steps, field names, JSON.
+      figure = images with captions.
+      hr.post-divider = visual break between major shifts.
+      ───────────────────────────────────────── -->
+
+    <p>
+      Every founder we talk to has the same Monday ritual: someone on the team spends half the day
+      pulling numbers out of three different tools, pasting them into a spreadsheet, and formatting
+      a report that nobody reads until Wednesday. We built a workflow that ended that for one of our
+      clients. Here is exactly how it works.
+    </p>
+
+    <p>
+      The client runs a 40-person logistics operation. Before we touched anything, their ops lead
+      spent roughly six hours every week on reporting. Two days after we shipped, that same report
+      runs on its own every Monday at 07:00 and lands in their Slack channel formatted and ready.
+      Total manual time: zero.
+    </p>
+
+
+    <h2>The problem, stated precisely</h2>
+
+    <p>
+      Vague problem statements produce vague automations. Before writing a single node we asked:
+      what are the exact inputs, what is the exact output, and what are all the edge cases?
+    </p>
+
+    <p>
+      In this case: pull shipment data from their TMS, revenue data from Stripe, staffing hours
+      from Clockify. Merge them. Calculate four KPIs. Format a Notion page and post a Slack
+      summary. Send a PDF to the CEO by email if any KPI falls below threshold.
+    </p>
+
+
+    <!-- Pull quote -->
+    <blockquote>
+      <p>Vague problem statements produce vague automations. Nail the input/output spec first.</p>
+    </blockquote>
+
+
+    <h2>How the workflow is structured</h2>
+
+    <p>
+      We use n8n for almost everything like this. The workflow has three distinct phases, which we
+      keep as separate sub-workflows to make debugging faster:
+    </p>
+
+    <ol>
+      <li>Data collection: three HTTP request nodes, one per source, run in parallel via a Split node.</li>
+      <li>Transformation: a Code node that normalises timestamps, calculates the KPIs, and flags anomalies.</li>
+      <li>Distribution: Notion page update, Slack block-kit message, conditional PDF email via SendGrid.</li>
+    </ol>
+
+
+    <h3>The Code node that does the heavy lifting</h3>
+
+    <p>
+      Most of the logic lives in a single Code node. Keeping it there instead of spreading it
+      across expression fields makes the workflow readable six months later.
+    </p>
+
+    <pre><code>// Example: normalise incoming Clockify hours to decimal
+const hours = items.map(i => {
+  const [h, m] = i.json.duration.split(':').map(Number);
+  return { ...i.json, hoursDecimal: h + m / 60 };
+});
+return hours.map(h => ({ json: h }));</code></pre>
+
+
+    <!-- Optional callout box -->
+    <div class="post-callout">
+      <div class="callout-label">Pro tip</div>
+      <p>
+        Always test your Code node with the actual production payload, not the sample data n8n
+        auto-generates. Field names and types differ more often than you'd expect.
+      </p>
+    </div>
+
+
+    <h2>What surprised us</h2>
+
+    <p>
+      Two things we did not anticipate. First, Clockify's API paginates aggressively: 50 records per
+      page, no bulk endpoint. We had to loop with a Wait node to avoid rate-limit errors. Second, the
+      client's Stripe account uses multiple currencies, which meant the revenue merge required an
+      FX conversion step we had not scoped for.
+    </p>
+
+    <p>
+      Both added about three hours to the build. This is normal. Budget 20% for surprises on any
+      integration project.
+    </p>
+
+    <hr class="post-divider" />
+
+    <h2>What you can steal</h2>
+
+    <p>
+      If you are building something similar, the parts worth reusing are:
+    </p>
+
+    <ul>
+      <li>The parallel data-fetch pattern using a Split node followed by a Merge node.</li>
+      <li>The single normalisation Code node as the transformation bottleneck.</li>
+      <li>The threshold-check branch that only triggers the PDF email when something actually needs attention.</li>
+    </ul>
+
+    <p>
+      The workflow JSON is available on request. If you want us to build a version of this for
+      your business, the link below gets you 30 minutes with Nooa.
+    </p>
+
+
+    <!-- Inline image example (remove if not needed) -->
+    <!--
+    <figure>
+      <img src="images/blog/workflow-screenshot.jpg" alt="n8n canvas showing the three-phase structure" />
+      <figcaption>The three sub-workflows as they appear in n8n.</figcaption>
+    </figure>
+    -->
+
+  </div>
+  <!-- /post-body -->
+
+
+  <!-- Tags (add/remove as needed) -->
+  <div class="post-tags container">
+    <a href="#" class="tag">Automation</a>
+    <a href="#" class="tag">n8n</a>
+    <a href="#" class="tag">Reporting</a>
+    <a href="#" class="tag">Operations</a>
+  </div>
+
+
+  <!-- Author card -->
+  <div class="post-author-card container">
+    <div class="author-card-avatar">NA</div>
+    <div>
+      <div class="author-card-meta">Written by</div>
+      <div class="author-card-name">Nooa Adams</div>
+      <p class="author-card-bio">
+        Nooa runs Fluence, a Vienna automation and AI studio. He builds the workflows,
+        agents and operating systems that let founder-led teams do more without hiring more.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- CTA block -->
+  <div class="container">
+    <div class="post-cta-block">
+      <div>
+        <h3>Want this built for your business?</h3>
+        <p>Book a free 30-minute call. We'll map out what's worth automating first.</p>
+      </div>
+      <a href="contact.html" class="btn btn-white">
+        Book a call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+
+</article>
+</main>
+
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Fluence<span>.</span></a>
+        <p>A Vienna automation and AI studio. We build the systems that let founder-led teams do more without hiring more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="success-stories.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#services">Workflow Automation</a></li>
+          <li><a href="index.html#services">AI Agents</a></li>
+          <li><a href="index.html#services">Notion Systems</a></li>
+          <li><a href="index.html#services">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluence. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="impressum.html">Impressum</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // ── Shared JS (nav scroll, mobile menu, progress bar) ──────
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose  = document.getElementById('menuClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const doc   = document.documentElement;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const pct   = total > 0 ? (window.scrollY / total) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

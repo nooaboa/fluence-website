@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy Policy · Fluence" description="Privacy policy for Fluence.">
+
+<style>
+  .legal-page { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 96px; }
+  .legal-body { max-width: 680px; }
+  .legal-body h1 { margin-bottom: 40px; }
+  .legal-body h2 { font-size: 1.1rem; margin-top: 2.5em; margin-bottom: 0.6em; }
+  .legal-body p { font-size: 0.96rem; color: var(--text-2); margin-bottom: 0.9em; }
+  .legal-body a { color: var(--green); }
+  .legal-body a:hover { text-decoration: underline; }
+</style>
+
+<section class="legal-page">
+  <div class="container">
+    <div class="legal-body fade-up">
+      <div class="eyebrow">Legal</div>
+      <h1>Privacy Policy</h1>
+
+      <h2>Data controller</h2>
+      <p>
+        Nooa Adams (sole proprietor, trading as Fluence Agency), Business ID 3650424-3, VAT FI36504243, Juolukkakuja 6, 33310 Tampere, Finland.<br>
+        Contact: <a href="mailto:nooa@fluence-agency.com">nooa@fluence-agency.com</a>
+      </p>
+
+      <h2>What data we collect</h2>
+      <p>
+        This website does not use its own cookies or tracking scripts. If you email nooa@fluence-agency.com, I receive what you send. The booking calendar is provided by Cal.com. If you book a call, Cal.com collects your name and email under <a href="https://cal.com/privacy" target="_blank" rel="noopener">their privacy policy</a>.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        This site is hosted on Netlify. Netlify may collect access logs including IP addresses as part of normal server operation. See <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify's privacy policy</a> for details.
+      </p>
+
+      <h2>Your rights (GDPR)</h2>
+      <p>
+        You have the right to access, correct, or delete any personal data I hold about you. Contact <a href="mailto:nooa@fluence-agency.com">nooa@fluence-agency.com</a> to exercise these rights.
+      </p>
+
+      <p style="margin-top: 2em; font-size: 0.82rem; color: var(--text-3);">
+        Last updated: December 2026.
+      </p>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

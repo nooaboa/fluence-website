@@ -1,0 +1,240 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+let allPosts: Awaited<ReturnType<typeof getCollection>> = [];
+try {
+  allPosts = await getCollection('blog');
+} catch {
+  allPosts = [];
+}
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout
+  title="Blog · Fluence"
+  description="Notes from Nooa Adams on automation, agents, and the systems he builds for owner-led teams."
+>
+
+<style>
+  .blog-hero {
+    padding-top: calc(var(--nav-h) + 72px);
+    padding-bottom: 64px;
+    text-align: center;
+  }
+  .blog-hero h1 { margin-bottom: 16px; }
+  .blog-hero p { max-width: 520px; margin: 0 auto; font-size: 1.08rem; }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 80px;
+  }
+
+  .post-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease), border-color 0.25s, box-shadow 0.3s var(--ease);
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: 0 16px 40px rgba(20,20,18,0.09);
+  }
+
+  .post-card-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .post-card-image img { width: 100%; height: 100%; object-fit: cover; }
+  .post-card-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .post-card-image-placeholder svg { width: 28px; height: 28px; }
+
+  .post-card-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+
+  .post-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .post-card-date {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    color: var(--text-3);
+  }
+
+  .post-card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .post-card-excerpt {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-2);
+    flex: 1;
+    margin-bottom: 22px;
+  }
+
+  .post-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .post-card-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+
+  .post-card-author-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green);
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--green-mid);
+    flex-shrink: 0;
+  }
+
+  .post-card-read {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    color: var(--text-3);
+  }
+
+  .post-card-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--green);
+    transition: gap 0.2s var(--ease);
+  }
+  .post-card-link:hover { gap: 8px; }
+  .post-card-link svg { width: 13px; height: 13px; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 0;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 1023px) { .posts-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 639px)  { .posts-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="blog-hero section-sm">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Writing</div>
+    <h1 class="fade-up">Practical automation writing.</h1>
+    <p class="fade-up delay-1">Guides on building systems that actually hold up: workflows, agents, integrations and the thinking behind them.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="posts-grid">
+      {posts.length === 0 ? (
+        <div class="empty-state">No posts yet. Check back soon.</div>
+      ) : posts.map((post, i) => (
+        <a href={`/blog/${post.slug}`} class={`post-card fade-up delay-${(i % 3) + 1}`}>
+          <div class="post-card-image">
+            {post.data.heroImage ? (
+              <img src={post.data.heroImage} alt={post.data.title} />
+            ) : (
+              <div class="post-card-image-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/>
+                  <path d="M9 6h6a3 3 0 0 1 3 3v6"/>
+                </svg>
+                <span>Fluence</span>
+              </div>
+            )}
+          </div>
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              <span class="eyebrow" style="margin-bottom:0;">{post.data.category}</span>
+              <span class="post-card-date">{formatDate(post.data.pubDate)}</span>
+            </div>
+            <div class="post-card-title">{post.data.title}</div>
+            <p class="post-card-excerpt">{post.data.description}</p>
+            <div class="post-card-footer">
+              <div class="post-card-author">
+                <div class="post-card-author-avatar">NA</div>
+                Nooa Adams
+                <span class="post-card-read">· {post.data.readTime}</span>
+              </div>
+              <span class="post-card-link">
+                Read
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-block fade-up">
+      <div class="eyebrow">Let's Talk</div>
+      <h2>Ready to automate something?</h2>
+      <p>The context system and one factory start at €8,000. The audit call is 30 minutes and free.</p>
+      <a href="/contact" class="btn btn-primary" data-magnetic>Book an audit call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

@@ -1,54 +1,12 @@
 [build]
-  command = "cd lead-leak-audit && npm ci && npm run build && rm -rf ../audit && mv dist ../audit"
-  publish = "."
+  command   = "npm run build"
+  publish   = "dist"
 
-# Vite inlines VITE_* at build time — these must be set here (or in the
-# Netlify UI). Putting the URL only in .env.example does nothing for deploys.
 [build.environment]
-  VITE_N8N_WEBHOOK_URL = "https://n8n.srv922487.hstgr.cloud/webhook/lead-leak-audit"
-  VITE_BOOKING_URL = "https://cal.com/nooa-adams-fzrvip/strategy"
+  NODE_VERSION = "20"
 
+# Pretty URLs: /about instead of /about.html
 [[redirects]]
-  from = "/api/consent"
-  to = "/.netlify/functions/consent"
-  status = 200
-
-[[redirects]]
-  from = "/welcome"
-  to = "/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/welcome.html"
-  to = "/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/landing"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/landing.html"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/audit"
-  to = "/audit/"
-  status = 301
-
-[[redirects]]
-  from = "/audit/*"
-  to = "/audit/index.html"
-  status = 200
-
-[functions]
-  directory = "netlify/functions"
-
-[[redirects]]
-  from = "/*"
-  to = "/:splat.html"
+  from   = "/*"
+  to     = "/:splat"
   status = 200

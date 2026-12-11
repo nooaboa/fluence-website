@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Book a Call · Fluence"
+  description="Book a free 30-minute audit call with Nooa Adams. No hard sell. It ends with a pitch, a price, and a dated next step."
+>
+
+<style>
+  .contact-section {
+    padding-top: calc(var(--nav-h) + 72px);
+    padding-bottom: 96px;
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .contact-sidebar { position: sticky; top: calc(var(--nav-h) + 32px); }
+  .contact-sidebar h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 16px; line-height: 1.1; }
+  .contact-sidebar .lead { font-size: 1rem; color: var(--text-2); margin-bottom: 36px; line-height: 1.7; }
+
+  .expect-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
+  .expect-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+  .expect-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .expect-item:first-of-type { border-top: 1px solid var(--border); }
+  .expect-num { width: 26px; height: 26px; border-radius: 50%; background: var(--green-dim); border: 1px solid var(--green-mid); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--green); flex-shrink: 0; }
+  .expect-item p { font-size: 0.88rem; color: var(--text-2); margin: 0; padding-top: 2px; }
+
+  .contact-detail { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text-2); padding: 5px 0; }
+  .contact-detail svg { width: 15px; height: 15px; color: var(--green); flex-shrink: 0; }
+  .contact-detail a { color: var(--green); }
+  .contact-detail a:hover { text-decoration: underline; }
+
+  .cal-wrapper { border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border); background: var(--bg-2); }
+  .cal-wrapper iframe { width: 100%; height: 820px; min-height: 820px; border: none; display: block; }
+
+  .cal-placeholder { padding: 60px 40px; text-align: center; }
+  .cal-placeholder .eyebrow { justify-content: center; margin-bottom: 16px; }
+  .cal-placeholder p { font-size: 0.92rem; color: var(--text-2); margin-bottom: 24px; }
+
+  @media (max-width: 1023px) { .contact-layout { grid-template-columns: 1fr; } .contact-sidebar { position: static; } }
+</style>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Sidebar -->
+      <div class="contact-sidebar fade-up">
+        <div class="eyebrow">Audit call</div>
+        <h1>30 minutes.<br>No hard sell.</h1>
+        <p class="lead">
+          Pick a time. The call is on Google Meet, and it is free. I look at where things stand, where you want them, and what the gap is costing. It ends with a pitch, a price, and a dated next step. The context system and one factory start at €8,000.
+        </p>
+
+        <div class="expect-list">
+          <div class="expect-label">What to expect</div>
+          <div class="expect-item">
+            <div class="expect-num">01</div>
+            <p>Walk through your current operations and biggest time sinks.</p>
+          </div>
+          <div class="expect-item">
+            <div class="expect-num">02</div>
+            <p>Identify two or three things that are worth automating right now.</p>
+          </div>
+          <div class="expect-item">
+            <div class="expect-num">03</div>
+            <p>If it is a fit, you leave with a pitch, a price, and a dated next step. If it is not, I say so.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Tampere, Finland
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <a href={site.bookingUrl}>cal.com/nooa-adams-fzrvip/strategy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar embed -->
+      <div class="cal-wrapper fade-up delay-2">
+        <iframe
+          title="Book a 30-minute audit call"
+          src={`${site.bookingUrl}?embed=true`}
+        ></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Work · Fluence"
+  description="Projects I can describe. Pridola and Kontext are named. Kontext saves 10h+ a week. Every system is documented and handed off."
+>
+
+<style>
+  .page-header { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 56px; text-align: center; }
+  .page-header h1 { margin-bottom: 16px; }
+  .page-header p { max-width: 520px; margin: 0 auto; font-size: 1.08rem; }
+
+  .work-grid { display: flex; flex-direction: column; gap: 24px; margin-bottom: 80px; }
+
+  .work-card {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(20,20,18,0.05);
+    transition: box-shadow 0.3s var(--ease), border-color 0.25s;
+  }
+  .work-card:hover { border-color: var(--border-hover); box-shadow: 0 8px 36px rgba(20,20,18,0.1); }
+
+  .work-card-main { padding: 46px 44px; }
+  .work-card-tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); background: var(--bg-3); border: 1px solid var(--border); padding: 4px 11px; border-radius: 6px; margin-bottom: 20px; }
+  .work-card-main h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 14px; }
+  .work-card-main p { font-size: 0.97rem; margin-bottom: 14px; }
+
+  .work-card-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .work-chip { font-family: var(--font-mono); font-size: 0.7rem; color: var(--green); background: var(--green-light); border: 1px solid var(--green-mid); padding: 5px 11px; border-radius: 6px; }
+
+  .work-card-stat {
+    background:
+      radial-gradient(circle at 80% 15%, var(--green-light) 0%, transparent 55%),
+      radial-gradient(circle at 15% 95%, var(--warm-soft) 0%, transparent 55%),
+      var(--green);
+    color: #fff;
+    padding: 46px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .stat-big { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 4.4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; color: #fff; }
+  .stat-word { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.05; }
+  .stat-label-white { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.82); text-transform: uppercase; }
+  .stat-note { margin-top: 16px; font-size: 0.86rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
+
+  /* Placeholder card */
+  .work-placeholder {
+    background: var(--bg-2);
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--r-xl);
+    padding: 56px 44px;
+    text-align: center;
+    color: var(--text-3);
+  }
+  .work-placeholder .eyebrow { justify-content: center; margin-bottom: 12px; }
+  .work-placeholder p { font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
+
+  @media (max-width: 767px) {
+    .work-card { grid-template-columns: 1fr; }
+    .work-card-main { padding: 32px 28px; }
+    .work-card-stat { padding: 32px 28px; }
+  }
+</style>
+
+<section class="page-header section-sm">
+  <div class="container">
+    <div class="eyebrow fade-up" style="justify-content:center;">Selected Work</div>
+    <h1 class="fade-up delay-1">Work I can describe.</h1>
+    <p class="fade-up delay-2">Pridola and Kontext are named. Everyone else is described by the kind of company, not the name. Every system is documented and handed off.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="work-grid">
+
+      <div class="work-card fade-up">
+        <div class="work-card-main">
+          <span class="work-card-tag">Pridola · Ecommerce</span>
+          <h3>A Notion hub for the business, the pipeline, and the briefs.</h3>
+          <p>Pridola sells lamps. The named work is a Notion business hub: the content and ads pipeline, and how briefs get generated.</p>
+          <div class="work-card-chips">
+            <span class="work-chip">Notion</span>
+            <span class="work-chip">Content pipeline</span>
+            <span class="work-chip">Brief generation</span>
+          </div>
+        </div>
+        <div class="work-card-stat">
+          <div class="stat-big stat-word">Pridola</div>
+          <div class="stat-label-white">Named client</div>
+          <div class="stat-note">Ecommerce. A Notion hub for how the business, the content, and the briefs run.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <div class="work-card-main">
+          <span class="work-card-tag">Real estate · Australia</span>
+          <h3>A workspace rebuild that led to more work.</h3>
+          <p>An Australian real estate agency. I rebuilt the Notion workspace. It was one of the stronger builds, the client was very happy, and it led to two follow-up offers.</p>
+          <div class="work-card-chips">
+            <span class="work-chip">Notion</span>
+            <span class="work-chip">Follow-up work</span>
+          </div>
+        </div>
+        <div class="work-card-stat">
+          <div class="stat-big stat-word">Two follow-ups</div>
+          <div class="stat-label-white">After the rebuild</div>
+          <div class="stat-note">The client came back with two more offers. That is the outcome I can stand behind.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <div class="work-card-main">
+          <span class="work-card-tag">Biotech · Denmark</span>
+          <h3>A Notion workspace the team still uses.</h3>
+          <p>A Danish biotech startup. I built a full Notion workspace. The team uses it, and it led to further projects. Adoption is the part I will not claim by default. Here, it happened.</p>
+          <div class="work-card-chips">
+            <span class="work-chip">Notion</span>
+            <span class="work-chip">In use</span>
+          </div>
+        </div>
+        <div class="work-card-stat">
+          <div class="stat-big stat-word">In use</div>
+          <div class="stat-label-white">By the team</div>
+          <div class="stat-note">The team uses the workspace, and more projects followed.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <div class="work-card-main">
+          <span class="work-card-tag">Investment firm · Vienna</span>
+          <h3>Deal intake, live a week after kickoff.</h3>
+          <p>A Vienna investment firm had moved CRMs and was still typing deals in by hand. I built deduping, a website form, email lists, screening, Drive folders, and Slack alerts.</p>
+          <div class="work-card-chips">
+            <span class="work-chip">n8n</span>
+            <span class="work-chip">CRM</span>
+            <span class="work-chip">Slack</span>
+          </div>
+        </div>
+        <div class="work-card-stat">
+          <div class="stat-big stat-word">1 week</div>
+          <div class="stat-label-white">To go live</div>
+          <div class="stat-note">From the kickoff call to a live handover. October 2026.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <div class="work-card-main">
+          <span class="work-card-tag">Kontext · Event staffing</span>
+          <h3>Staff questions, answered in Telegram.</h3>
+          <p>Kontext is a Berlin event-staffing company. Questions and job applications were landing on the same people. I put a Telegram bot in front of answers the team already had.</p>
+          <div class="work-card-chips">
+            <span class="work-chip">Telegram</span>
+            <span class="work-chip">Make</span>
+            <span class="work-chip">Notion</span>
+            <span class="work-chip">n8n</span>
+          </div>
+        </div>
+        <div class="work-card-stat">
+          <div class="stat-big">10h+</div>
+          <div class="stat-label-white">Saved every week</div>
+          <div class="stat-note">Answers and applications, in the Telegram chat the team already used.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-block fade-up">
+      <div class="eyebrow">Start a project</div>
+      <h2>Want something like this built?</h2>
+      <p>The context system and one factory start at €8,000. Book a free 30-minute audit call.</p>
+      <a href="/contact" class="btn btn-primary" data-magnetic>Book an audit call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

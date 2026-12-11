@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Impressum · Fluence" description="Legal disclosure for Fluence.">
+
+<style>
+  .legal-page { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 96px; }
+  .legal-body { max-width: 680px; }
+  .legal-body h1 { margin-bottom: 40px; }
+  .legal-body h2 { font-size: 1.1rem; margin-top: 2.5em; margin-bottom: 0.6em; }
+  .legal-body p { font-size: 0.96rem; color: var(--text-2); margin-bottom: 0.9em; }
+  .legal-body a { color: var(--green); }
+  .legal-body a:hover { text-decoration: underline; }
+</style>
+
+<section class="legal-page">
+  <div class="container">
+    <div class="legal-body fade-up">
+      <div class="eyebrow">Legal</div>
+      <h1>Impressum</h1>
+
+      <h2>Anbieter</h2>
+      <p>
+        Nooa Adams<br>
+        Toiminimi (= Einzelunternehmen), handelnd unter Fluence Agency<br>
+        Juolukkakuja 6<br>
+        33310 Tampere<br>
+        Finnland
+      </p>
+      <p>
+        Business ID: 3650424-3<br>
+        VAT: FI36504243<br>
+        E-Mail: <a href="mailto:nooa@fluence-agency.com">nooa@fluence-agency.com</a><br>
+        Website: <a href="https://fluence-agency.com">fluence-agency.com</a>
+      </p>
+
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>Nooa Adams (Anschrift wie oben)</p>
+
+      <h2>Haftungsausschluss</h2>
+      <p>
+        Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.
+      </p>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

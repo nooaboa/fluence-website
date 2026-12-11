@@ -1,0 +1,662 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/hero-chat.css';
+
+const stack = [
+  { id: 'notion', name: 'Notion', file: 'notion.svg' },
+  { id: 'slack', name: 'Slack', file: 'slack.svg' },
+  { id: 'gmail', name: 'Gmail', file: 'gmail.svg' },
+  { id: 'drive', name: 'Google Drive', file: 'drive.svg' },
+  { id: 'calendar', name: 'Google Calendar', file: 'google-calendar.svg' },
+  { id: 'clickup', name: 'ClickUp', file: 'clickup.svg' },
+  { id: 'telegram', name: 'Telegram', file: 'telegram.svg' },
+];
+
+const logo = (id: string) => `/logos/${stack.find((tool) => tool.id === id)?.file}`;
+
+const phases = [
+  { id: 'ask', label: 'Ask' },
+  { id: 'search', label: 'Searching' },
+  { id: 'answer', label: 'Answer' },
+  { id: 'done', label: 'Done' },
+];
+
+// Each example: a question, the tools that hold the answer, then the lines
+// that slide through the banner. `done` marks work the system finished.
+const scenarios = [
+  {
+    user: 'Where is the Lindqvist website project at?',
+    hits: ['notion', 'gmail', 'slack'],
+    lines: [
+      { tool: 'notion', meta: 'Notion · Projects', text: "Waiting on the client's logo files since Tuesday. Anna owns it." },
+      { tool: 'gmail', meta: 'Gmail · Re: Logo files', text: 'A reminder went out on Thursday. No reply yet.' },
+      { tool: 'gmail', meta: 'Gmail · Draft', text: 'Follow-up to the client drafted, ready for your OK.', done: true },
+    ],
+  },
+  {
+    user: 'What did we promise Nordhavn in the last call?',
+    hits: ['notion', 'drive', 'gmail'],
+    lines: [
+      { tool: 'notion', meta: 'Notion · Meeting notes, 28 Nov', text: 'A revised quote by Friday, a test login for their ops lead, and a Loom of onboarding.' },
+      { tool: 'drive', meta: 'Drive · Nordhavn quote v2', text: "The quote is drafted but not sent. The other two haven't started." },
+      { tool: 'notion', meta: 'Notion · Tasks', text: 'Three tasks created, each with an owner, due Friday.', done: true },
+    ],
+  },
+  {
+    user: 'Onboard Mikko, our new freelancer, starting Monday.',
+    hits: ['notion', 'slack', 'drive', 'calendar'],
+    lines: [
+      { tool: 'notion', meta: 'Notion · Team', text: "Mikko's profile created and the freelancer handbook shared.", done: true },
+      { tool: 'slack', meta: 'Slack · #freelancers', text: 'Welcome message drafted, waiting for your OK.', done: true },
+      { tool: 'calendar', meta: 'Calendar · Monday 9:00', text: 'A 15-minute intro call is on the calendar.', done: true },
+    ],
+  },
+];
+
+const example = scenarios[0];
+---
+
+<BaseLayout
+  title="Fluence · Automation & AI Systems"
+  description="Nooa Adams builds automations and AI systems for owner-led teams. Based in Tampere, Finland, working with clients remotely."
+>
+
+<div id="progress-bar"></div>
+
+<!-- Scroll-drawn flow connector -->
+<div id="flow-connector" aria-hidden="true">
+  <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path id="flow-path"></path></svg>
+  <div id="flow-nodes"></div>
+</div>
+
+<!-- ── Hero ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-mesh" id="heroMesh" aria-hidden="true">
+    <div class="blob-wrap blob-wrap-1"><div class="blob blob-1"></div></div>
+    <div class="blob-wrap blob-wrap-2"><div class="blob blob-2"></div></div>
+    <div class="blob-wrap blob-wrap-3"><div class="blob blob-3"></div></div>
+    <div class="blob-wrap blob-wrap-4"><div class="blob blob-4"></div></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="fade-up">
+        Enough talking about AI.<br>
+        <span class="hl">
+          <span class="accent">Let's implement it.</span>
+          <svg class="hl-underline" viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M7 16 Q 130 3 255 12 Q 380 21 513 9"/>
+          </svg>
+        </span>
+      </h1>
+      <p class="lead fade-up delay-1">
+        Fluence connects AI to the tools your team already uses, so it knows how your business runs and takes real work off your plate. Built in weeks, documented and handed over.
+      </p>
+      <div class="hero-ctas fade-up delay-2">
+        <a href="/contact" class="btn btn-primary" data-magnetic>Book a discovery call
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="/success-stories" class="btn btn-ghost">See the work</a>
+      </div>
+
+      <script is:inline>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('chat-animate');
+        }
+      </script>
+
+      <div class="hero-banner fade-up delay-3" id="chatDemo">
+        <p class="visually-hidden">
+          Example: asking the Fluence system where a project is at.
+          {example.user}
+          {example.lines.map((line) => line.text).join(' ')}
+          Sources: {example.lines.map((line) => line.meta).join(', ')}.
+        </p>
+        <div class="hb" aria-hidden="true">
+          <div class="hb-rail">
+            <span class="hb-dot"></span>
+            <span class="hb-phase">
+              {phases.map((phase) => <span data-phase={phase.id}>{phase.label}</span>)}
+            </span>
+          </div>
+          <div class="hb-stage">
+            {scenarios.map((scenario) => (
+              <div class="hb-sc">
+                <div class="hb-beat hb-ask" data-phase="ask">
+                  <span class="hb-bubble">{scenario.user}</span>
+                </div>
+                <div class="hb-beat hb-scan" data-phase="search" data-hits={scenario.hits.join(' ')}>
+                  {stack.map((tool) => (
+                    <span class="hb-tile" data-tool={tool.id}>
+                      <img src={`/logos/${tool.file}`} alt="" width="22" height="22" decoding="async" />
+                    </span>
+                  ))}
+                  <span class="hb-scan-note">{scenario.hits.length} sources found</span>
+                </div>
+                {scenario.lines.map((line) => (
+                  <div class="hb-beat hb-line" data-phase={line.done ? 'done' : 'answer'}>
+                    <span class="hb-tile">
+                      <img src={logo(line.tool)} alt="" width="22" height="22" decoding="async" />
+                      {line.done && (
+                        <span class="hb-tick">
+                          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+                        </span>
+                      )}
+                    </span>
+                    <span class="hb-copy">
+                      <span class="hb-text">{line.text}</span>
+                      <span class="hb-meta">{line.meta}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <span class="hb-progress"><span></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar hero-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <div class="stat-number"><span data-count="30">30</span><span>+</span></div>
+          <div class="stat-label">Projects delivered</div>
+        </div>
+        <div class="stat-item fade-up delay-1">
+          <div class="stat-number"><span data-count="6">6</span></div>
+          <div class="stat-label">Countries with clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var demo = document.getElementById('chatDemo');
+    if (!demo || !document.documentElement.classList.contains('chat-animate')) return;
+
+    var scenarios = [].slice.call(demo.querySelectorAll('.hb-sc'));
+    var phaseEls = demo.querySelectorAll('.hb-phase span');
+    var bar = demo.querySelector('.hb-progress span');
+    if (!scenarios.length) return;
+
+    var MOVE = 800;       // matches the CSS slide duration
+    var onScreen = true;
+    var phase = null;
+
+    function paused() { return !onScreen || document.hidden; }
+
+    // Counts down only while the banner is visible, so it never runs unseen.
+    function wait(ms) {
+      return new Promise(function (resolve) {
+        var left = ms;
+        var last = performance.now();
+        (function tick() {
+          var now = performance.now();
+          if (!paused()) left -= now - last;
+          last = now;
+          if (left <= 0) resolve();
+          else setTimeout(tick, Math.min(Math.max(left, 16), 100));
+        })();
+      });
+    }
+
+    function slideIn(el) {
+      el.classList.remove('is-out');
+      void el.offsetWidth;
+      el.classList.add('is-in');
+    }
+
+    function slideOut(el) {
+      if (!el) return;
+      el.classList.remove('is-in');
+      el.classList.add('is-out');
+      setTimeout(function () { el.classList.remove('is-out'); }, MOVE + 50);
+    }
+
+    function setPhase(id) {
+      if (phase === id) return;
+      phaseEls.forEach(function (el) {
+        if (el.dataset.phase === phase) slideOut(el);
+        if (el.dataset.phase === id) slideIn(el);
+      });
+      phase = id;
+    }
+
+    function setProgress(value, instant) {
+      if (instant) bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(' + value + ')';
+      if (instant) { void bar.offsetWidth; bar.style.transition = ''; }
+    }
+
+    async function scan(beat) {
+      var tiles = [].slice.call(beat.querySelectorAll('.hb-tile'));
+      var note = beat.querySelector('.hb-scan-note');
+      var hits = (beat.dataset.hits || '').split(' ');
+      await wait(MOVE - 150);
+      for (var pass = 0; pass < 2; pass++) {
+        for (var i = 0; i < tiles.length; i++) {
+          (function (tile) {
+            tile.classList.add('is-scan');
+            setTimeout(function () { tile.classList.remove('is-scan'); }, 260);
+          })(tiles[i]);
+          await wait(95);
+        }
+      }
+      await wait(220);
+      tiles.forEach(function (tile) {
+        tile.classList.add(hits.indexOf(tile.dataset.tool) > -1 ? 'is-hit' : 'is-miss');
+      });
+      if (note) note.classList.add('is-on');
+      await wait(1500);
+      setTimeout(function () {
+        tiles.forEach(function (tile) { tile.classList.remove('is-hit', 'is-miss'); });
+        if (note) note.classList.remove('is-on');
+      }, MOVE + 50);
+    }
+
+    async function run() {
+      var index = 0;
+      while (true) {
+        var beats = [].slice.call(scenarios[index].querySelectorAll('.hb-beat'));
+        var prev = null;
+        for (var b = 0; b < beats.length; b++) {
+          var beat = beats[b];
+          setPhase(beat.dataset.phase);
+          slideOut(prev);
+          slideIn(beat);
+          setProgress((b + 1) / beats.length);
+          if (beat.classList.contains('hb-scan')) {
+            await scan(beat);
+          } else {
+            var chars = beat.textContent.trim().length;
+            await wait(Math.min(3600, Math.max(2100, 1300 + chars * 26)));
+          }
+          prev = beat;
+        }
+        slideOut(prev);
+        setProgress(0, true);
+        await wait(MOVE - 250);
+        index = (index + 1) % scenarios.length;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries.some(function (entry) { return entry.isIntersecting; });
+      }, { threshold: 0 }).observe(demo);
+    }
+
+    run();
+  })();
+</script>
+
+<!-- ── Services ───────────────────────────────────────────── -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">What We Build</div>
+      <h2>Four ways I take work off your plate.</h2>
+      <p>I am not a consultancy, and I do not do digital marketing. These are the kinds of work. The project itself is the offer below.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="card fade-up delay-1">
+        <div class="card-num">01</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/>
+            <path d="M9 6h6a3 3 0 0 1 3 3v6"/>
+          </svg>
+        </div>
+        <h3>Workflow Automation</h3>
+        <p>Custom n8n workflows that connect the tools you already use, so repetitive work runs itself.</p>
+        <ul class="checklist" style="margin-top:20px;">
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>CRM sync &amp; lead routing</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Automated follow-up sequences</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Data pipelines &amp; notifications</p></li>
+        </ul>
+        <p style="margin-top:18px;"><a href="/services/workflow-automation" style="color:var(--green);font-size:0.88rem;">How workflow automation works</a></p>
+      </div>
+
+      <div class="card fade-up delay-2">
+        <div class="card-num">02</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3"/><rect x="5" y="6" width="14" height="12" rx="3"/>
+            <circle cx="9.5" cy="12" r="1.4"/><circle cx="14.5" cy="12" r="1.4"/>
+            <path d="M3 11v3M21 11v3"/>
+          </svg>
+        </div>
+        <h3>AI Agents</h3>
+        <p>Agents that handle real work: answering queries, triaging requests and taking action inside your systems.</p>
+        <ul class="checklist" style="margin-top:20px;">
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Knowledge-base support agents</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Request triage &amp; processing</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>A knowledge layer before the agent</p></li>
+        </ul>
+        <p style="margin-top:18px;"><a href="/services/ai-agents" style="color:var(--green);font-size:0.88rem;">How AI agents work</a></p>
+      </div>
+
+      <div class="card fade-up delay-3">
+        <div class="card-num">03</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/>
+            <rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>
+          </svg>
+        </div>
+        <h3>Notion Operating Systems</h3>
+        <p>Structured workspaces that give you visibility and control, kept current automatically.</p>
+        <ul class="checklist" style="margin-top:20px;">
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Project &amp; CRM dashboards</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Content &amp; pipeline tracking</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Wired so the pages stay current</p></li>
+        </ul>
+        <p style="margin-top:18px;"><a href="/services/notion-systems" style="color:var(--green);font-size:0.88rem;">How Notion systems work</a></p>
+      </div>
+
+      <div class="card fade-up delay-4">
+        <div class="card-num">04</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12h6"/><path d="M8 8a4 4 0 0 0 0 8h1"/><path d="M16 8a4 4 0 0 1 0 8h-1"/>
+          </svg>
+        </div>
+        <h3>System Integrations</h3>
+        <p>Connecting tools that do not talk to each other, so data moves on its own instead of through your inbox.</p>
+        <ul class="checklist" style="margin-top:20px;">
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>CRM, payments &amp; project tools</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>Community &amp; onboarding flows</p></li>
+          <li class="checklist-item"><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div><p>The same record, typed in once</p></li>
+        </ul>
+        <p style="margin-top:18px;"><a href="/services/integrations" style="color:var(--green);font-size:0.88rem;">How integrations work</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Core offer ─────────────────────────────────────────── -->
+<section class="section" id="offer" style="background: var(--bg-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">The offer</div>
+      <h2>A context system,<br>and one factory.</h2>
+      <p>This is the project. It starts at €8,000. The context system is the company knowledge base. The factory is one automated system in a single area of the business. Sold as a fixed project. A retainer only if it needs looking after.</p>
+    </div>
+    <div style="text-align:center;" class="fade-up">
+      <a href="/contact" class="btn btn-primary" data-magnetic>Book an audit call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-divider" aria-hidden="true">
+  <span class="fd-line"></span><span class="fd-node"></span><span class="fd-line"></span>
+</div>
+
+<!-- ── Who it's for ───────────────────────────────────────── -->
+<section class="section" id="icp">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow orange">Who It's For</div>
+      <h2>Built for teams who want<br>output, not overhead.</h2>
+      <p>Owner-led companies, usually 5 to 50 people. Ecommerce and investment firms are the strongest fit. Agencies fit too.</p>
+    </div>
+
+    <div class="icp-grid">
+      <div class="icp-card fade-up delay-1">
+        <div class="icp-tag">Ecommerce</div>
+        <div class="icp-name">A small core, a large outside network.</div>
+        <div class="icp-pain">"Freelancers, content, and orders all move through one or two people. The handoffs eat the week."</div>
+        <div class="icp-want"><strong>What they get</strong>A context system for the brand, and one factory for the area that eats the most time.</div>
+      </div>
+      <div class="icp-card fade-up delay-2">
+        <div class="icp-tag">VC and investment</div>
+        <div class="icp-name">Intake still happens by hand.</div>
+        <div class="icp-pain">"The CRM changed. The deals did not follow. The same record gets copied between tools."</div>
+        <div class="icp-want"><strong>What they get</strong>One place for what the firm knows, and intake that lands in the system you already use.</div>
+      </div>
+      <div class="icp-card fade-up delay-3">
+        <div class="icp-tag">Agencies</div>
+        <div class="icp-name">Senior people stuck on the repeat work.</div>
+        <div class="icp-pain">"Reporting and onboarding eat the week. We cannot deliver more without hiring more."</div>
+        <div class="icp-want"><strong>What they get</strong>The repeat path running on its own, documented and handed off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it Works ───────────────────────────────────────── -->
+<section class="section" id="process" style="background: var(--bg-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">The Process</div>
+      <h2>I build it, document it,<br>and hand it over.</h2>
+      <p>Builds on record have taken about one to four weeks. You work with me the whole way through.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step fade-up delay-1">
+        <div class="step-number">01</div>
+        <h3>Scope</h3>
+        <p>I map the operation and scope to the outcome: which process disappears, and what that is worth. I do not quote a saved-hours number unless a debrief produced it.</p>
+      </div>
+      <div class="step fade-up delay-2">
+        <div class="step-number">02</div>
+        <h3>Build</h3>
+        <p>I build the system and test it against your real workflows. You stay in the loop. The heavy lifting stays with me.</p>
+      </div>
+      <div class="step fade-up delay-3">
+        <div class="step-number">03</div>
+        <h3>Hand Off</h3>
+        <p>You get a Loom, a handover doc, and a usage guide, so your team can run it. Adoption still takes a named contact and a couple of hours on your side.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Case Study ─────────────────────────────────────────── -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow orange">Selected Work</div>
+      <h2>A Notion hub for an<br>ecommerce brand.</h2>
+    </div>
+
+    <div class="case-feature fade-up delay-1">
+      <div class="case-feature-main">
+        <span class="case-tag">Pridola · Ecommerce</span>
+        <h3>The business, the content pipeline, and the briefs in one workspace.</h3>
+        <p>Pridola is an ecommerce brand. I built a Notion business hub: the content and ads pipeline, and how briefs get generated.</p>
+        <p>Other projects are on the work page, described by the kind of company rather than the name.</p>
+        <div class="case-chips">
+          <span class="case-chip">Notion</span>
+          <span class="case-chip">Content pipeline</span>
+          <span class="case-chip">Brief generation</span>
+        </div>
+      </div>
+      <div class="case-feature-side">
+        <div class="cs-big" style="font-size:clamp(2.4rem, 5vw, 3.6rem);">Pridola</div>
+        <div class="cs-label">Ecommerce</div>
+        <div class="cs-note">Notion hub for the business, the pipeline, and the briefs.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="fade-up">
+      <a href="/success-stories" class="btn btn-ghost">See all work
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-divider" aria-hidden="true">
+  <span class="fd-line"></span><span class="fd-node"></span><span class="fd-line"></span>
+</div>
+
+<!-- ── Why Fluence ────────────────────────────────────────── -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="split">
+      <div class="fade-up">
+        <div class="eyebrow">Why Fluence</div>
+        <h2>A lean practice.<br>Built like an operator.</h2>
+        <p style="margin-bottom: 2rem;">You work with me, the person who builds the system. No account managers. I use the same kind of automations I build for clients.</p>
+        <a href="/about" class="btn btn-ghost">More about Fluence
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="features-grid fade-up delay-2">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+          </div>
+          <div>
+            <h4>Build, document, hand off</h4>
+            <p>A Loom, a handover doc, and a usage guide, so your team can run it.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h4>Direct founder access</h4>
+            <p>You work with the person who builds it, not a middleman.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <h4>Outcome-focused scoping</h4>
+            <p>I scope to the outcome, not to the size of a retainer.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+          </div>
+          <div>
+            <h4>Stack-agnostic</h4>
+            <p>I integrate with what you use instead of forcing a switch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────── -->
+<section class="section" id="cta">
+  <div class="container">
+    <div class="cta-block fade-up">
+      <div class="eyebrow">Let's Talk</div>
+      <h2>Let's talk about your systems.</h2>
+      <p>A free 30-minute audit call. No hard sell. It ends with a pitch, a price, and a dated next step. The context system and one factory start at €8,000.</p>
+      <a href="/contact" class="btn btn-primary" data-magnetic>Book an audit call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // ── Scroll-drawn flow connector ────────────────────────────
+  (function () {
+    const connector = document.getElementById('flow-connector');
+    if (!connector) return;
+    const svg = connector.querySelector('svg');
+    const path = document.getElementById('flow-path');
+    const nodesWrap = document.getElementById('flow-nodes');
+    let nodeEls = [], nodeYs = [], built = false;
+
+    const ANCHORS = [
+      { sel: '#services',     f: 0.13, side: -1, node: true },
+      { sel: '.flow-divider', idx: 0,  f: 0.5,  side: 0,  node: false },
+      { sel: '#icp',          f: 0.15, side: 1,  node: true },
+      { sel: '#process',      f: 0.15, side: -1, node: true },
+      { sel: '#work',         f: 0.15, side: 1,  node: true },
+      { sel: '.flow-divider', idx: 1,  f: 0.5,  side: 0,  node: false },
+      { sel: '#why',          f: 0.42, side: -1, node: true },
+      { sel: '#cta',          f: 0.24, side: 0,  node: true, end: true }
+    ];
+
+    function getPts() {
+      const W = document.documentElement.clientWidth;
+      const cx = W / 2;
+      const amp = Math.max(120, Math.min(260, W * 0.5 - 280));
+      const pts = [];
+      ANCHORS.forEach(a => {
+        const el = a.idx != null
+          ? document.querySelectorAll(a.sel)[a.idx]
+          : document.querySelector(a.sel);
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        pts.push({ x: cx + a.side * amp, y: top + el.offsetHeight * a.f, node: a.node, end: !!a.end });
+      });
+      return pts;
+    }
+
+    function smoothPath(pts) {
+      if (pts.length < 2) return '';
+      let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      }
+      return d;
+    }
+
+    function build() {
+      if (window.innerWidth < 1024) { connector.style.display = 'none'; built = false; return; }
+      connector.style.display = '';
+      const pts = getPts();
+      if (pts.length < 2) return;
+      const W = document.documentElement.clientWidth;
+      const docH = document.documentElement.scrollHeight;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + docH);
+      connector.style.height = docH + 'px';
+      path.setAttribute('d', smoothPath(pts));
+      nodesWrap.innerHTML = '';
+      nodeEls = []; nodeYs = [];
+      pts.forEach(p => {
+        if (!p.node) return;
+        const n = document.createElement('div');
+        n.className = 'flow-node' + (p.end ? ' flow-end' : '');
+        n.style.left = p.x + 'px'; n.style.top = p.y + 'px';
+        nodesWrap.appendChild(n); nodeEls.push(n); nodeYs.push(p.y);
+      });
+      built = true; update();
+    }
+
+    function update() {
+      if (!built) return;
+      const docH = document.documentElement.scrollHeight;
+      const head = window.scrollY + window.innerHeight * 0.8;
+      const pct = Math.max(0, Math.min(100, head / docH * 100));
+      const mask = 'linear-gradient(to bottom, #000 ' + pct + '%, rgba(0,0,0,0) ' + Math.min(100, pct + 4) + '%)';
+      svg.style.maskImage = mask; svg.style.webkitMaskImage = mask;
+      for (let i = 0; i < nodeEls.length; i++) nodeEls[i].classList.toggle('active', nodeYs[i] <= head);
+    }
+
+    let raf = false;
+    window.addEventListener('scroll', () => { if (raf) return; raf = true; requestAnimationFrame(() => { raf = false; update(); }); }, { passive: true });
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+    window.addEventListener('load', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    build();
+  })();
+</script>
+
+</BaseLayout>

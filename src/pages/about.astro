@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About · Fluence"
+  description="Fluence is Nooa Adams, based in Tampere. Automation and AI systems for owner-led teams, working remotely."
+>
+
+<style>
+  .page-header {
+    padding-top: calc(var(--nav-h) + 72px);
+    padding-bottom: 56px;
+    text-align: center;
+  }
+  .page-header h1 { margin-bottom: 16px; }
+  .page-header p { max-width: 540px; margin: 0 auto; font-size: 1.08rem; }
+
+  .founder-card {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 56px;
+    align-items: start;
+    padding: 48px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: 0 1px 4px rgba(20,20,18,0.05);
+  }
+  .founder-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    background: var(--green-light);
+    border: 1px solid var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.04em;
+  }
+  .founder-name { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 4px; }
+  .founder-title { font-size: 0.88rem; color: var(--green); font-weight: 400; margin-bottom: 24px; font-family: var(--font-mono); letter-spacing: 0.04em; }
+  .founder-info p { margin-bottom: 14px; font-size: 0.96rem; }
+
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .value-card {
+    padding: 32px 28px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    transition: transform 0.3s var(--ease), border-color 0.25s, box-shadow 0.3s;
+  }
+  .value-card:hover { transform: translateY(-3px); border-color: var(--border-hover); box-shadow: 0 12px 30px rgba(20,20,18,0.08); }
+  .value-number { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--green); letter-spacing: -0.05em; line-height: 1; margin-bottom: 12px; opacity: 0.35; }
+  .value-card h3 { margin-bottom: 10px; font-size: 1.05rem; }
+  .value-card p { font-size: 0.9rem; }
+
+  .stack-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .stack-chip { padding: 9px 18px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; color: var(--text-2); font-weight: 300; transition: border-color 0.2s, color 0.2s; }
+  .stack-chip:hover { border-color: var(--green-mid); color: var(--text); }
+
+  @media (max-width: 767px) {
+    .founder-card { grid-template-columns: 1fr; gap: 28px; }
+    .founder-photo { width: 120px; height: 120px; aspect-ratio: unset; font-size: 2rem; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Page header -->
+<section class="page-header section-sm">
+  <div class="container">
+    <div class="eyebrow fade-up" style="justify-content:center;">About Fluence</div>
+    <h1 class="fade-up delay-1">Built by someone<br>who ships the work.</h1>
+    <p class="fade-up delay-2">Based in Tampere. Clients are remote. No account managers: you work with the person who builds the system, and it ships with a handover.</p>
+  </div>
+</section>
+
+<!-- Mission -->
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="split">
+      <div class="fade-up">
+        <div class="eyebrow">The Studio</div>
+        <h2>Lean by design.<br>Operator-built.</h2>
+        <p style="margin-bottom: 1.2rem;">
+          Most founder-led businesses hit the same ceiling: the team is talented, demand is real, but the operations are running on manual effort and good intentions. Every repetitive task is a hidden cost.
+        </p>
+        <p>
+          Fluence exists to remove that ceiling. We design, build and hand over the automation infrastructure that lets a 5-person team operate like a 15-person team, without the headcount.
+        </p>
+      </div>
+      <div class="fade-up delay-2">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card" style="padding: 28px;">
+            <div class="stat-number" style="font-size: 2rem; margin-bottom: 6px;">Founder-<span>to-founder</span></div>
+            <p style="font-size: 0.9rem;">You talk directly to Nooa, the person building your system. No brief-passing, no account manager layer.</p>
+          </div>
+          <div class="card" style="padding: 28px;">
+            <div class="stat-number" style="font-size: 2rem; margin-bottom: 6px;">Outcome-<span>scoped</span></div>
+            <p style="font-size: 0.9rem;">We scope to hours saved and revenue unlocked, not to the number of nodes in a workflow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founder -->
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">The Founder</div>
+      <h2>Nooa Adams</h2>
+    </div>
+
+    <div class="founder-card fade-up delay-1">
+      <div class="founder-photo">NA</div>
+      <div class="founder-info">
+        <div class="founder-name">Nooa Adams</div>
+        <div class="founder-title">Founder · Fluence</div>
+        <p>
+          I started Fluence after watching team after team struggle with the same problem: talented people doing work that software should be doing for them. Leads going cold. Reports taking hours. Onboarding done by hand. The business was good, the operations were broken.
+        </p>
+        <p>
+          So I started building the systems myself. The results were immediate: hours back every week, cleaner pipelines, founders finally focused on the work only they can do.
+        </p>
+        <p>
+          Today Fluence is my full focus. I work directly with founders and operators to build the infrastructure that moves their business from reactive to automatic, then I document it and hand it over.
+        </p>
+        <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://www.linkedin.com/in/nooa-adams" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="/contact" class="btn btn-primary">Work with me
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="/success-stories" class="btn btn-ghost">See the work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">Principles</div>
+      <h2>How we work.</h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card fade-up delay-1">
+        <div class="value-number">01</div>
+        <h3>Clarity over complexity</h3>
+        <p>Good automation is invisible. If a system needs constant explanation, it is not built right. We build things that just work.</p>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-number">02</div>
+        <h3>Honest scoping</h3>
+        <p>I will not build something that will not move the needle. If automation cannot meaningfully help, I say so on the first call.</p>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-number">03</div>
+        <h3>Speed with care</h3>
+        <p>Weeks, not quarters. But we don't cut corners: every system is tested against real workflows before it ships.</p>
+      </div>
+      <div class="value-card fade-up delay-1">
+        <div class="value-number">04</div>
+        <h3>Your stack, not ours</h3>
+        <p>I build in the tools you already use. No forced migrations, and no new platform to learn.</p>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-number">05</div>
+        <h3>Outcomes, not outputs</h3>
+        <p>We measure success in hours saved and revenue unlocked, not in the number of workflows shipped.</p>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-number">06</div>
+        <h3>Documented and handed over</h3>
+        <p>The handover is a Loom, a handover doc, and a usage guide, so your team can run it without me.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stack -->
+<section class="section" style="border-top: 1px solid var(--border); background: var(--bg-3);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">The Stack</div>
+      <h2>Tools we work with.</h2>
+      <p>I build in the tools you already run.</p>
+    </div>
+
+    <div class="stack-chips fade-up delay-1">
+      {['n8n', 'Make', 'Notion', 'Claude', 'Airtable', 'Slack', 'Telegram', 'Pinecone', 'Google Workspace'].map(tool => (
+        <span class="stack-chip">{tool}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-block fade-up">
+      <div class="eyebrow">Let's Talk</div>
+      <h2>Let's talk about your systems.</h2>
+      <p>The context system and one factory start at €8,000. Book a free 30-minute audit call. No hard sell. It ends with a pitch, a price, and a dated next step.</p>
+      <a href="/contact" class="btn btn-primary" data-magnetic>Book an audit call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

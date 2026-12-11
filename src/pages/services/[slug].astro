@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { services } from '../../data/services';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const url = `${site.url}/services/${service.slug}`;
+
+const jsonLd = {
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: service.title,
+  description: service.description,
+  url,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: 'Worldwide',
+};
+---
+
+<BaseLayout title={`${service.title} · Fluence`} description={service.description} jsonLd={jsonLd}>
+  <style>
+    .page-header {
+      padding-top: calc(var(--nav-h) + 72px);
+      padding-bottom: 28px;
+    }
+    .page-header h1 { max-width: 16ch; margin-bottom: 18px; }
+    .page-header .lead { max-width: 640px; font-size: 1.08rem; }
+    .service-body { max-width: 720px; }
+    .service-body h2 { font-size: 1.35rem; margin-top: 2.4em; margin-bottom: 0.6em; }
+    .service-body p { font-size: 0.98rem; margin-bottom: 0.9em; }
+    .service-body ul { margin: 0 0 1em; padding-left: 1.15em; }
+    .service-body li { font-size: 0.98rem; color: var(--text-2); margin: 0.35em 0; }
+    .service-next {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .service-next a { color: var(--green); font-size: 0.92rem; }
+    .service-next a:hover { text-decoration: underline; }
+  </style>
+
+  <section class="page-header section-sm">
+    <div class="container">
+      <div class="eyebrow">Services</div>
+      <h1>{service.h1}</h1>
+      <p class="lead">{service.lead}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 12px;">
+    <div class="container">
+      <div class="service-body">
+        {service.sections.map((section) => (
+          <div>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.list && (
+              <ul>
+                {section.list.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+          </div>
+        ))}
+
+        <div class="service-next">
+          <a href="/faq">Common questions</a>
+          <a href="/success-stories">Work I can describe</a>
+          <a href="/contact">Email Nooa</a>
+          {services.filter((item) => item.slug !== service.slug).map((item) => (
+            <a href={`/services/${item.slug}`}>{item.title}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

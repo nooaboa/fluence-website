@@ -1,0 +1,300 @@
+---
+import '../styles/global.css';
+import { site, servicePaths } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(canonicalPath, Astro.site ?? site.url).href;
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      email: site.email,
+      description: site.description,
+      sameAs: [site.linkedin],
+      founder: {
+        '@type': 'Person',
+        name: site.founder,
+        jobTitle: 'Founder',
+        email: site.email,
+        url: site.linkedin,
+        sameAs: [site.linkedin],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: site.city,
+          addressCountry: site.countryCode,
+        },
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.street,
+        postalCode: site.postalCode,
+        addressLocality: site.city,
+        addressCountry: site.countryCode,
+      },
+      taxID: site.businessId,
+      vatID: site.vatId,
+      areaServed: 'Worldwide',
+      knowsLanguage: ['en', 'de', 'fi', 'es'],
+      makesOffer: {
+        '@type': 'Offer',
+        '@id': `${site.url}/#offer`,
+        name: site.coreOffer.name,
+        description: `${site.coreOffer.summary} Starts at ${site.coreOffer.priceLabel}.`,
+        url: `${site.url}/#offer`,
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: site.coreOffer.minPrice,
+          priceCurrency: site.coreOffer.currency,
+        },
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: servicePaths.map((service, index) => ({
+          '@type': 'Offer',
+          position: index + 1,
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            url: `${site.url}/services/${service.slug}`,
+          },
+        })),
+      },
+    },
+    ...extraNodes,
+  ],
+};
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' && !path.startsWith('/blog') : path.startsWith(href);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="canonical" href={canonical} />
+  <link rel="describedby" href="/llms.txt" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content={ogType} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph).replace(/</g, '\\u003c')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://db.onlinewebfonts.com/c/1a991b240e707c46ca904d731893f108?family=Neue+Montreal+Bold" rel="stylesheet" />
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ── Navigation ────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Fluence<span>.</span></a>
+    <div class="nav-links">
+      <a href="/" class:list={[{ active: path === '/' }]}>Home</a>
+      <a href="/#services">Services</a>
+      <a href="/success-stories" class:list={[{ active: isActive('/success-stories') }]}>Work</a>
+      <a href="/blog" class:list={[{ active: isActive('/blog') }]}>Blog</a>
+      <a href="/about" class:list={[{ active: isActive('/about') }]}>About</a>
+      <a href="/contact" class:list={[{ active: isActive('/contact') }]}>Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="/contact" class="btn btn-primary">Book a call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">×</button>
+  <a href="/">Home</a>
+  <a href="/#services">Services</a>
+  <a href="/success-stories">Work</a>
+  <a href="/blog">Blog</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/contact" class="btn btn-primary" style="margin-top:16px;">Book a call</a>
+</div>
+
+<slot />
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo">Fluence<span>.</span></a>
+        <p>Do more without hiring more. Based in Tampere. You work with Nooa, who builds the system.</p>
+        <p><a href={site.linkedin}>LinkedIn</a> · <a href={site.bookingUrl}>Book a call</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/success-stories">Work</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services/workflow-automation">Workflow Automation</a></li>
+          <li><a href="/services/ai-agents">AI Agents</a></li>
+          <li><a href="/services/notion-systems">Notion Systems</a></li>
+          <li><a href="/services/integrations">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/impressum">Impressum</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fluence. All rights reserved.</span>
+      <span>
+        <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="/impressum">Impressum</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  // ── Nav scroll + progress bar ──────────────────────────────
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // ── Mobile menu ────────────────────────────────────────────
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('menuClose').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+
+  // ── Scroll reveal + count-up ───────────────────────────────
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const dur = 1500, t0 = performance.now();
+        function tick(now) {
+          const p = Math.min((now - t0) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+      });
+      revealObs.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up, .flow-divider').forEach(el => revealObs.observe(el));
+
+  // ── Motion-safe interactions ───────────────────────────────
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduced) {
+    // Blob cursor avoidance
+    const blobWraps = [...document.querySelectorAll('.blob-wrap')];
+    if (blobWraps.length) {
+      const FLEE_RADIUS = 300, FLEE_FORCE = 84;
+      let mouseX = -9999, mouseY = -9999, queued = false;
+      function updateBlobs() {
+        queued = false;
+        blobWraps.forEach(wrap => {
+          const r = wrap.getBoundingClientRect();
+          const dx = (r.left + r.width / 2) - mouseX;
+          const dy = (r.top + r.height / 2) - mouseY;
+          const dist = Math.hypot(dx, dy);
+          const blob = wrap.firstElementChild;
+          if (!blob) return;
+          if (dist < FLEE_RADIUS && dist > 0.01) {
+            const eased = Math.pow(1 - dist / FLEE_RADIUS, 2);
+            blob.style.setProperty('--px', (dx / dist) * eased * FLEE_FORCE + 'px');
+            blob.style.setProperty('--py', (dy / dist) * eased * FLEE_FORCE + 'px');
+          } else {
+            blob.style.setProperty('--px', '0px');
+            blob.style.setProperty('--py', '0px');
+          }
+        });
+      }
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        if (!queued) { queued = true; requestAnimationFrame(updateBlobs); }
+      }, { passive: true });
+    }
+
+    // Hero mesh scroll parallax
+    const heroMesh = document.getElementById('heroMesh');
+    if (heroMesh) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < 900) heroMesh.style.transform = 'translateY(' + (y * 0.16) + 'px)';
+      }, { passive: true });
+    }
+
+    // Magnetic buttons
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = 'translate(' + (x * 0.22) + 'px,' + (y * 0.34 - 2) + 'px)';
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+</script>
+
+</body>
+</html>

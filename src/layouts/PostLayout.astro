@@ -1,0 +1,225 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: Date;
+    category?: string;
+    readTime?: string;
+    heroImage?: string;
+    heroCaption?: string;
+    tags?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  category = 'Article',
+  readTime = '5 min read',
+  heroImage,
+  heroCaption,
+  tags = [],
+} = frontmatter;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} · Fluence`} description={description} ogType="article">
+
+  <style>
+    /* ── Post header ─────────────────────────────────────────── */
+    .post-header {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: calc(var(--nav-h) + 72px);
+      padding-bottom: 52px;
+    }
+    .post-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+    }
+    .post-read-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+    .post-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text);
+      margin-top: 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+    .post-deck {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-2);
+      font-weight: 300;
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+    .post-byline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .post-author-meta { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--green-mid);
+    }
+    .author-name { font-size: 0.875rem; font-weight: 500; color: var(--text); display: block; }
+    .post-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-3); letter-spacing: 0.06em; }
+    .btn-sm { padding: 9px 18px; font-size: 0.82rem; border-radius: 7px; }
+
+    /* ── Hero image ──────────────────────────────────────────── */
+    .post-hero { max-width: 1040px; margin: 0 auto 56px; padding: 0 32px; }
+    .post-hero img { width: 100%; border-radius: var(--r-xl); border: 1px solid var(--border); aspect-ratio: 16/7; object-fit: cover; }
+    .post-hero figcaption { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-3); text-align: center; margin-top: 0.75rem; }
+
+    /* ── Article body ────────────────────────────────────────── */
+    .post-body { max-width: 780px; margin: 0 auto; padding-bottom: 80px; }
+    .post-body p { font-size: 1.0625rem; line-height: 1.82; color: var(--text); font-weight: 300; margin-bottom: 1.4em; }
+    .post-body > p:first-of-type { font-size: 1.15rem; line-height: 1.75; }
+    .post-body h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -0.025em; margin-top: 3em; margin-bottom: 0.8em; }
+    .post-body h3 { font-size: clamp(1.05rem, 1.8vw, 1.25rem); letter-spacing: -0.02em; margin-top: 2.4em; margin-bottom: 0.6em; }
+    .post-body blockquote { margin: 2.5em 0; padding: 1.25em 1.75em; border-left: 3px solid var(--green); background: var(--green-dim); border-radius: 0 var(--r) var(--r) 0; }
+    .post-body blockquote p { font-size: 1.15rem; line-height: 1.6; color: var(--green); font-weight: 400; margin-bottom: 0; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-3); border: 1px solid var(--border); padding: 0.15em 0.5em; border-radius: 5px; color: var(--text); }
+    .post-body pre { background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5em; overflow-x: auto; margin: 1.75em 0; }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.875rem; line-height: 1.7; }
+    .post-body ul, .post-body ol { padding-left: 1.5em; margin: 0.5em 0 1.4em; }
+    .post-body li { font-size: 1.0625rem; line-height: 1.75; color: var(--text); font-weight: 300; margin-bottom: 0.45em; list-style: revert; }
+    .post-body ul li::marker { color: var(--green); }
+    .post-body ol li::marker { color: var(--green); font-family: var(--font-mono); font-size: 0.85em; }
+    .post-body figure { margin: 2.5em 0; }
+    .post-body figure img { width: 100%; border-radius: var(--r-lg); border: 1px solid var(--border); }
+    .post-body figcaption { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-3); text-align: center; margin-top: 0.7rem; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2.5em 0; }
+
+    /* Callout box */
+    .post-callout { margin: 2em 0; padding: 1.25em 1.5em; background: var(--warm-soft); border-radius: var(--r); border: 1px solid rgba(194,98,44,0.15); }
+    .post-callout .callout-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.5em; display: flex; align-items: center; gap: 7px; }
+    .post-callout .callout-label::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+    .post-callout p { font-size: 0.9375rem; color: var(--text); margin-bottom: 0; }
+
+    /* ── Tags ────────────────────────────────────────────────── */
+    .post-tags { max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 56px; border-bottom: 1px solid var(--border); }
+    .tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); background: var(--bg-3); border: 1px solid var(--border); padding: 5px 12px; border-radius: 100px; transition: color 0.2s, border-color 0.2s; }
+    .tag:hover { color: var(--green); border-color: var(--green-mid); }
+
+    /* ── Author card ─────────────────────────────────────────── */
+    .post-author-card { max-width: 780px; margin: 0 auto; padding: 40px 0 56px; display: flex; gap: 24px; align-items: flex-start; }
+    .author-card-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--green-light); color: var(--green); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid var(--green-mid); }
+    .author-card-meta { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.35rem; }
+    .author-card-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .author-card-bio { font-size: 0.9rem; color: var(--text-2); line-height: 1.65; margin-bottom: 0; }
+
+    /* ── Post CTA ────────────────────────────────────────────── */
+    .post-cta-block { background: var(--green); border-radius: var(--r-xl); padding: 52px 56px; max-width: 780px; margin: 0 auto 96px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .post-cta-block h3 { color: #fff; font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -0.025em; margin-bottom: 0.5rem; }
+    .post-cta-block p { color: rgba(255,255,255,0.72); font-size: 0.9375rem; margin-bottom: 0; }
+    .btn-white { background: #fff; color: var(--green); white-space: nowrap; flex-shrink: 0; }
+    .btn-white:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    @media (max-width: 767px) {
+      .post-header { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 36px; }
+      .post-hero { padding: 0 20px; margin-bottom: 36px; }
+      .post-hero img { aspect-ratio: 16/9; border-radius: var(--r-lg); }
+      .post-byline { flex-wrap: wrap; }
+      .post-cta-block { flex-direction: column; padding: 36px 28px; gap: 24px; }
+    }
+  </style>
+
+  <main>
+  <article>
+
+    <header class="post-header container">
+      <div class="post-meta-top">
+        <span class="eyebrow">{category}</span>
+        <span class="post-read-time">{readTime}</span>
+      </div>
+      <h1 class="post-title">{title}</h1>
+      <p class="post-deck">{description}</p>
+      <div class="post-byline">
+        <div class="post-author-meta">
+          <div class="author-avatar">NA</div>
+          <div>
+            <span class="author-name">Nooa Adams</span>
+            <span class="post-date">{formattedDate}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {heroImage && (
+      <figure class="post-hero">
+        <img src={heroImage} alt={heroCaption ?? title} />
+        {heroCaption && <figcaption>{heroCaption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="post-body container">
+      <slot />
+    </div>
+
+    {tags.length > 0 && (
+      <div class="post-tags container">
+        {tags.map(tag => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+
+    <div class="post-author-card container">
+      <div class="author-card-avatar">NA</div>
+      <div>
+        <div class="author-card-meta">Written by</div>
+        <div class="author-card-name">Nooa Adams</div>
+        <p class="author-card-bio">
+          Nooa Adams runs Fluence from Tampere and works with clients remotely. He builds automations,
+          agents, and workspaces for owner-led teams.
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="post-cta-block">
+        <div>
+          <h3>Want this built for your business?</h3>
+          <p>The context system and one factory start at €8,000. The audit call is 30 minutes and free.</p>
+        </div>
+        <a href="/contact" class="btn btn-white">
+          Book a call
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </article>
+  </main>
+
+</BaseLayout>
