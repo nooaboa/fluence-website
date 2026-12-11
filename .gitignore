@@ -8,3 +8,6 @@ dist/
 
 # taste-skill build/gate state
 .taste-skill/
+
+# Locally installed Claude skills
+.claude/skills/
