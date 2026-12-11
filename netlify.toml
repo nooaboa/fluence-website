@@ -1,12 +1,77 @@
 [build]
-  command   = "npm run build"
+  # Build the Astro site, then build the lead-leak audit quiz into dist/audit
+  command   = "npm run build && cd lead-leak-audit && npm ci && npm run build && rm -rf ../dist/audit && mv dist ../dist/audit"
   publish   = "dist"
 
+# Vite inlines VITE_* at build time, so they must be set here (or in the
+# Netlify UI). These are public values that end up in the browser anyway.
+# Real secrets go in Netlify → Site configuration → Environment variables.
 [build.environment]
   NODE_VERSION = "20"
+  VITE_N8N_WEBHOOK_URL = "https://n8n.srv922487.hstgr.cloud/webhook/lead-leak-audit"
+  VITE_BOOKING_URL = "https://cal.com/nooa-adams-fzrvip/strategy"
 
-# Pretty URLs: /about instead of /about.html
+# ── Lead-leak audit quiz (single-page app under /audit) ─────
 [[redirects]]
-  from   = "/*"
-  to     = "/:splat"
+  from = "/audit"
+  to = "/audit/"
+  status = 301
+
+[[redirects]]
+  from = "/audit/*"
+  to = "/audit/index.html"
   status = 200
+
+# ── Retired pages ───────────────────────────────────────────
+[[redirects]]
+  from = "/welcome"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/welcome.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/landing"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/landing.html"
+  to = "/"
+  status = 301
+
+# ── Old static-site URLs (.html) → new Astro URLs ───────────
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/success-stories.html"
+  to = "/success-stories"
+  status = 301
+
+[[redirects]]
+  from = "/impressum.html"
+  to = "/impressum"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy"
+  status = 301
