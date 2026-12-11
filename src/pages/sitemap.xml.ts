@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     '/blog',
     '/contact',
     '/privacy-policy',
+    '/cookie-policy',
     '/impressum',
     ...servicePaths.map((service) => `/services/${service.slug}`),
     ...postPaths,

@@ -5,3 +5,6 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# taste-skill build/gate state
+.taste-skill/

@@ -97,6 +97,8 @@ const isActive = (href: string) =>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  <!-- Consent Mode defaults: must run before any Google script -->
+  <script is:inline src="/js/consent-defaults.js"></script>
   <link rel="canonical" href={canonical} />
   <link rel="describedby" href="/llms.txt" />
   <meta name="description" content={description} />
@@ -186,6 +188,7 @@ const isActive = (href: string) =>
         <h4>Legal</h4>
         <ul>
           <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
           <li><a href="/impressum">Impressum</a></li>
           <li><a href="/llms.txt">llms.txt</a></li>
         </ul>
@@ -195,7 +198,9 @@ const isActive = (href: string) =>
       <span>© 2026 Fluence. All rights reserved.</span>
       <span>
         <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp;
-        <a href="/impressum">Impressum</a>
+        <a href="/cookie-policy">Cookie Policy</a> &nbsp;·&nbsp;
+        <a href="/impressum">Impressum</a> &nbsp;·&nbsp;
+        <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>
       </span>
     </div>
   </div>
@@ -295,6 +300,8 @@ const isActive = (href: string) =>
     });
   }
 </script>
+
+<script is:inline src="/js/cookie-consent.js" defer></script>
 
 </body>
 </html>

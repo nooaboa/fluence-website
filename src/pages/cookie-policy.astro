@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Cookie Policy · Fluence" description="How Fluence uses cookies and how to change your choices.">
+
+<style>
+  .legal-page { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 96px; }
+  .legal-body { max-width: 680px; }
+  .legal-body h1 { margin-bottom: 40px; }
+  .legal-body h2 { font-size: 1.1rem; margin-top: 2.5em; margin-bottom: 0.6em; }
+  .legal-body h3 { font-size: 0.98rem; margin-top: 1.6em; margin-bottom: 0.5em; }
+  .legal-body p { font-size: 0.96rem; color: var(--text-2); margin-bottom: 0.9em; }
+  .legal-body a { color: var(--green); }
+  .legal-body a:hover { text-decoration: underline; }
+  .legal-body code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-3); padding: 1px 5px; border-radius: 4px; }
+  .legal-body .cookie-settings-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+  .cookie-table { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 0.9rem; color: var(--text-2); }
+  .cookie-table th { text-align: left; color: var(--text); font-weight: 500; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); }
+  .cookie-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+</style>
+
+<section class="legal-page">
+  <div class="container">
+    <div class="legal-body fade-up">
+      <div class="eyebrow">Legal</div>
+      <h1>Cookie Policy</h1>
+
+      <p>
+        This policy explains how Fluence Agency, operated by Nooa Adams, uses cookies on this website. Read it together with the <a href="/privacy-policy">Privacy Policy</a>.
+      </p>
+
+      <h2>What cookies are</h2>
+      <p>
+        Cookies are small text files stored on your device when you visit a website. They help a site remember your choices or understand how it is used. Some are set by us, others by third-party services we embed.
+      </p>
+
+      <h2>How we use them</h2>
+      <p>
+        We only set optional cookies after you agree in the cookie banner. You can accept all, reject all, or choose categories under "Manage preferences". You can change your choice at any time in <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>, also linked in the footer.
+      </p>
+      <p>
+        Your choice is stored in a signed, HttpOnly cookie (<code>fluence_consent</code>) set by our server. It lasts up to 12 months, unless you clear your cookies or we update this policy, in which case we ask again.
+      </p>
+
+      <h3>Strictly necessary</h3>
+      <p>This cookie remembers your consent choice. Without it, we would have to ask on every page.</p>
+      <table class="cookie-table">
+        <thead>
+          <tr><th>Cookie</th><th>Purpose</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>fluence_consent</code></td>
+            <td>Stores your cookie choice (analytics on or off, policy version, timestamp)</td>
+            <td>12 months</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Legal basis: legitimate interest in running a compliant consent mechanism (Art. 6(1)(f) GDPR), and your consent for the optional categories recorded in it.
+      </p>
+
+      <h3>Analytics (optional)</h3>
+      <p>
+        Only set if you accept analytics. We use Google Analytics 4 to understand how visitors use the site, for example pages viewed, approximate location and device type. We do not use this data for advertising and do not sell it.
+      </p>
+      <table class="cookie-table">
+        <thead>
+          <tr><th>Cookie</th><th>Provider</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>_ga</code>, <code>_ga_*</code></td>
+            <td>Google Analytics (Google Ireland Limited / Google LLC)</td>
+            <td>Up to 26 months</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Legal basis: your consent (Art. 6(1)(a) GDPR). Data may be processed in the EU and the United States. Google takes part in the EU-US Data Privacy Framework where applicable. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" target="_blank" rel="noopener">Google Analytics data safeguards</a>.
+      </p>
+      <p>Measurement ID: <code>G-R1FJW3BWJ2</code>. IP anonymisation is enabled.</p>
+
+      <h2>Third-party embeds</h2>
+      <p>
+        The <a href="/contact">contact page</a> embeds Cal.com for booking calls. When you load or use that calendar, Cal.com may set its own cookies, outside our banner. We do not control those cookies. See <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.com's Privacy Policy</a>.
+      </p>
+
+      <h2>Other technologies</h2>
+      <p>
+        Fonts are loaded from Google Fonts and onlinewebfonts.com. This sends your IP address to those providers but does not set cookies. See the <a href="/privacy-policy">Privacy Policy</a> for details.
+      </p>
+
+      <h2>Withdrawing consent</h2>
+      <p>
+        Open <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>, turn Analytics off and save. You can also clear cookies in your browser settings.
+      </p>
+
+      <h2>Controller</h2>
+      <p>
+        Nooa Adams (sole proprietor, trading as Fluence Agency), Business ID 3650424-3, Juolukkakuja 6, 33310 Tampere, Finland.<br>
+        Contact: <a href="mailto:nooa@fluence-agency.com">nooa@fluence-agency.com</a>
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update this policy. If the changes are material, the cookie banner asks you to confirm your choice again.
+      </p>
+
+      <p style="margin-top: 2em; font-size: 0.82rem; color: var(--text-3);">
+        Last updated: December 2026.
+      </p>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

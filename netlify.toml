@@ -11,6 +11,17 @@
   VITE_N8N_WEBHOOK_URL = "https://n8n.srv922487.hstgr.cloud/webhook/lead-leak-audit"
   VITE_BOOKING_URL = "https://cal.com/nooa-adams-fzrvip/strategy"
 
+# ── Cookie consent API ──────────────────────────────────────
+# netlify/functions/consent.js needs CONSENT_SECRET (32+ chars) set in
+# Netlify → Site configuration → Environment variables. Never commit it.
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/consent"
+  to = "/.netlify/functions/consent"
+  status = 200
+
 # ── Lead-leak audit quiz (single-page app under /audit) ─────
 [[redirects]]
   from = "/audit"
@@ -74,4 +85,9 @@
 [[redirects]]
   from = "/privacy-policy.html"
   to = "/privacy-policy"
+  status = 301
+
+[[redirects]]
+  from = "/cookie-policy.html"
+  to = "/cookie-policy"
   status = 301

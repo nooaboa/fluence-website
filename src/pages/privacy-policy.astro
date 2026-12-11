@@ -12,6 +12,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .legal-body p { font-size: 0.96rem; color: var(--text-2); margin-bottom: 0.9em; }
   .legal-body a { color: var(--green); }
   .legal-body a:hover { text-decoration: underline; }
+  .legal-body code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-3); padding: 1px 5px; border-radius: 4px; }
+  .legal-body strong { color: var(--text); font-weight: 500; }
+  .legal-body .cookie-settings-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 </style>
 
 <section class="legal-page">
@@ -28,7 +31,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <h2>What data we collect</h2>
       <p>
-        This website does not use its own cookies or tracking scripts. If you email nooa@fluence-agency.com, I receive what you send. The booking calendar is provided by Cal.com. If you book a call, Cal.com collects your name and email under <a href="https://cal.com/privacy" target="_blank" rel="noopener">their privacy policy</a>.
+        If you email nooa@fluence-agency.com, I receive what you send. The booking calendar is provided by Cal.com. If you book a call, Cal.com collects your name and email under <a href="https://cal.com/privacy" target="_blank" rel="noopener">their privacy policy</a>.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        We use one strictly necessary cookie (<code>fluence_consent</code>) to remember your cookie choice. With your consent, we use Google Analytics to understand how visitors use the site. Analytics cookies are only set after you accept them in the cookie banner. You can change your choice at any time in <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>. Full details are in the <a href="/cookie-policy">Cookie Policy</a>.
+      </p>
+
+      <h2>Third-party services</h2>
+      <p>
+        <strong>Google Analytics</strong>: only if you consent to analytics, to measure site usage. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.<br>
+        <strong>Google Fonts</strong> and <strong>Online Web Fonts</strong>: fonts are loaded from their servers, which receive your IP address.<br>
+        <strong>Cal.com</strong>: the booking calendar on the contact page, which may set its own cookies. See <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.com's Privacy Policy</a>.
       </p>
 
       <h2>Hosting</h2>
